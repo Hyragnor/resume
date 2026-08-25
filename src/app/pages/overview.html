@@ -1,0 +1,14 @@
+<section class="overview-layout">
+  <div class="preview">
+    @if (event()) {
+    <app-live-event [liveEvent]="event() || undefined"></app-live-event>
+    }
+  </div>
+  @for (event of events; track event.id) {
+  <div class="circle">
+    <button (click)="setCurrentPeriod($event, event.id)">
+      {{ event.title }}
+    </button>
+  </div>
+  }
+</section>

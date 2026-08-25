@@ -1,33 +1,22 @@
-import { Component, signal } from "@angular/core";
+import { Component, computed, signal } from "@angular/core";
+import { LiveEvent } from "../models/types";
 
 @Component({
+  'selector': 'app-overview',
   'styleUrl': './overview.css',
   'templateUrl': './overview.html',
 })
-
-const ROOT = {
-  id: '', //uuid
-  from: new Date(),
-  to: new Date(),
-  title: '',
-  description: '',
-  parent: '',
-}
-
-interface LiveEvent {
-  id: string;
-  from: Date;
-  to: Date;
-  title: string;
-  description: string;
-  parent: string;
-}
-
 export class Overview {
   private currentPeriod = signal<null | string>(null);
-  private events: Array<LiveEvent>;
+  protected readonly events: Array<LiveEvent> = [];
 
-  setCurrentPeriod(period: string) {
+  event = computed(() => {
+    return this.currentPeriod() ? this.events.find(({ id }) => id === this.currentPeriod()) : null;
+  });
+
+  setCurrentPeriod(event: MouseEvent, period: string) {
+    event.preventDefault();
+    this.currentPeriod.set(this.currentPeriod() === period ? null : period);
     this.currentPeriod.set(period);
   }
 
