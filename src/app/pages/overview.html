@@ -1,14 +1,15 @@
 <section class="overview-layout">
   <div class="preview">
     @if (event()) {
-    <app-live-event [liveEvent]="event() || undefined"></app-live-event>
+    <app-live-event [liveEvent]="event()!" />
     }
   </div>
   @for (event of events; track event.id) {
-  <div class="circle">
-    <button (click)="setCurrentPeriod($event, event.id)">
+  <button class="event-selection-item" (click)="setCurrentPeriod($event, event.id)">
+    <div [class]="`${isSelectedPeriod(event.id) ? 'selected' : ''} circle`"></div>
+    <h3 class="event-title">
       {{ event.title }}
-    </button>
-  </div>
+    </h3>
+  </button>
   }
 </section>

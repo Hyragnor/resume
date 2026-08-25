@@ -1,6 +1,6 @@
 
 export const ROOT = {
-  id: '', //uuid
+  id: '9f950228-c828-4c03-896a-0c9076af0e85', //uuid
   from: new Date(),
   to: new Date(),
   title: '',

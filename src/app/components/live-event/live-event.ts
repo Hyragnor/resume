@@ -7,5 +7,5 @@ import { LiveEvent } from "../../models/types";
   templateUrl: './live-event.html',
 })
 export class LiveEventComponent {
-  liveEvent = input<LiveEvent>();
+  liveEvent = input.required<LiveEvent>();
 }

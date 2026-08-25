@@ -1,0 +1,45 @@
+:host {
+  --blue: oklch(64.748% 0.20846 141.307);
+}
+
+.circle {
+  background: color-mix(in srgb, var(--event-accent) 10%, transparent);
+  border: solid var(--event-accent) 0.05rem;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 1.5rem;
+  transition:
+    background 0.3s ease,
+    border-width 0.3s ease;
+}
+
+.circle.selected {
+  background: color-mix(in srgb, var(--event-accent) 25%, transparent);
+  border-width: 0.125rem;
+}
+
+.circle:hover:not {
+  background: color-mix(in srgb, var(--event-accent) 25%, transparent);
+}
+
+.event-selection-item {
+  --event-accent: var(--blue);
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: 2rem 2rem;
+  place-items: center;
+
+  border: none;
+  background: none;
+}
+
+.event-title {
+  font-weight: 800;
+  font-size: 24;
+  color: color-mix(in srgb, var(--event-accent) 75%, transparent);
+}
+
+.overview-layout {
+  display: grid;
+  grid-template-rows: 3fr 1fr;
+}
