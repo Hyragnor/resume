@@ -1,0 +1,12 @@
+<div class="event-content">
+  @if (liveEvent()) {
+  <h1>{{ liveEvent()?.title }}</h1>
+  <div class="techs-container">
+    @for (techStack of liveEvent()?.techstack; track techStack.id) {
+    <div class="tech-item">
+      @if (techStack.icon) { <img [src]="techStack.icon" [alt]="techStack.name"> }
+      <h3><a [href]="techStack.link">{{ techStack.name }}</a></h3>
+    </div>
+    }
+  </div>}
+</div>
